@@ -1,4 +1,4 @@
-configured_endpoints: 67
-openapi_spec_url: https://storage.googleapis.com/stainless-sdk-openapi-specs/morphik%2Fmorphik-2d9291c3821d4053d0cb0f8c0a132c4fccdbc2ce5eca47bd28eb1a4af7c1f123.yml
-openapi_spec_hash: 2ec9fa371baf6a53a02edbf1a2159433
+configured_endpoints: 66
+openapi_spec_url: https://raw.githubusercontent.com/morphik-org/docs/177b26e236c4a2269e05a5627ce8b68f78231936/api-reference/openapi.yaml
+openapi_spec_hash: 8092aeb16701fa4b8ce4bf91cde6fb7f
 config_hash: 1f6d185d25e5fba18dcb53353a913916

@@ -93,7 +93,6 @@ export {
   type ModelCreateParams,
 } from './models';
 export { Ping, type PingCheckResponse, type PingStatusResponse } from './ping';
-export { Query, type QueryGenerateCompletionResponse, type QueryGenerateCompletionParams } from './query';
 export {
   Retrieve,
   type RetrieveCreateDocsResponse,

@@ -189,16 +189,6 @@ Methods:
 
 - <code title="post /search/documents">client.search.<a href="./src/resources/search.ts">documents</a>({ ...params }) -> SearchDocumentsResponse</code>
 
-# Query
-
-Types:
-
-- <code><a href="./src/resources/query.ts">QueryGenerateCompletionResponse</a></code>
-
-Methods:
-
-- <code title="post /query">client.query.<a href="./src/resources/query.ts">generateCompletion</a>({ ...params }) -> QueryGenerateCompletionResponse</code>
-
 # Cloud
 
 Types:
