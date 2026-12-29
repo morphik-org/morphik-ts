@@ -26,14 +26,6 @@ import {
   BatchRetrieveDocumentsResponse,
 } from './resources/batch';
 import {
-  Chat,
-  ChatListParams,
-  ChatListResponse,
-  ChatRetrieveHistoryResponse,
-  ChatUpdateTitleParams,
-  ChatUpdateTitleResponse,
-} from './resources/chat';
-import {
   Cloud,
   CloudDeleteAppParams,
   CloudDeleteAppResponse,
@@ -812,7 +804,6 @@ export class Morphik {
   cloud: API.Cloud = new API.Cloud(this);
   usage: API.Usage = new API.Usage(this);
   documents: API.Documents = new API.Documents(this);
-  chat: API.Chat = new API.Chat(this);
 }
 
 Morphik.Ping = Ping;
@@ -828,7 +819,6 @@ Morphik.Search = Search;
 Morphik.Cloud = Cloud;
 Morphik.Usage = Usage;
 Morphik.Documents = Documents;
-Morphik.Chat = Chat;
 
 export declare namespace Morphik {
   export type RequestOptions = Opts.RequestOptions;
@@ -944,14 +934,5 @@ export declare namespace Morphik {
     type DocumentUpdateMetadataParams as DocumentUpdateMetadataParams,
     type DocumentUpdateTextParams as DocumentUpdateTextParams,
     type DocumentUpsertSummaryParams as DocumentUpsertSummaryParams,
-  };
-
-  export {
-    Chat as Chat,
-    type ChatListResponse as ChatListResponse,
-    type ChatRetrieveHistoryResponse as ChatRetrieveHistoryResponse,
-    type ChatUpdateTitleResponse as ChatUpdateTitleResponse,
-    type ChatListParams as ChatListParams,
-    type ChatUpdateTitleParams as ChatUpdateTitleParams,
   };
 }
