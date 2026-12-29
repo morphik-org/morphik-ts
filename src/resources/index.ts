@@ -14,14 +14,6 @@ export {
   type BatchRetrieveDocumentsParams,
 } from './batch';
 export {
-  Chat,
-  type ChatListResponse,
-  type ChatRetrieveHistoryResponse,
-  type ChatUpdateTitleResponse,
-  type ChatListParams,
-  type ChatUpdateTitleParams,
-} from './chat';
-export {
   Cloud,
   type CloudDeleteAppResponse,
   type CloudGenerateUriResponse,
