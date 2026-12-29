@@ -11,11 +11,18 @@ It is generated with [Stainless](https://www.stainless.com/).
 ## Installation
 
 ```sh
-npm install git+ssh://git@github.com:morphik-org/morphik-ts.git
+npm install morphik
 ```
 
-> [!NOTE]
-> Once this package is [published to npm](https://www.stainless.com/docs/guides/publish), this will become: `npm install morphik`
+## Upgrading to v2
+
+Core has retired `POST /query`. Replace `client.query.generateCompletion()` with retrieval and keep your existing filters and scope.
+
+```ts
+const matches = await client.retrieve.chunks.create({ query: 'What is the return policy?', k: 4 });
+```
+
+The result is an array of ranked matches. Pass the matches to your model if you need a generated answer. For whole documents, use `client.retrieve.createDocs()`. Single-file analysis through `client.ingest.documentQuery()` is still available on Python Core.
 
 ## Usage
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 (2026-12-29)
+
+### Breaking changes
+
+* Removed `client.query.generateCompletion()`, the `Query` resource and its request and response types. Core has retired `POST /query`. Use `client.retrieve.chunks.create()` or `client.retrieve.createDocs()` and pass the matches to your model if needed.
+* `client.ingest.documentQuery()` remains available for single-file analysis on Python Core.
+
 ## 1.9.0 (2026-01-22)
 
 Full Changelog: [v1.8.0...v1.9.0](https://github.com/morphik-org/morphik-ts/compare/v1.8.0...v1.9.0)

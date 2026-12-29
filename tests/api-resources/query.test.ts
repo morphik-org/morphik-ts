@@ -1,22 +1,20 @@
-// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
-
 import Morphik from 'morphik';
 
-const client = new Morphik({
-  apiKey: 'My API Key',
-  baseURL: process.env['TEST_API_BASE_URL'] ?? 'http://127.0.0.1:4010',
-});
-
-describe('resource query', () => {
-  // Prism tests are disabled
-  test.skip('generateCompletion', async () => {
-    const responsePromise = client.query.generateCompletion({});
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
+test('retrieval uses the search endpoint and preserves filters', async () => {
+  const input = { query: 'Shipping', k: 2, filters: { category: 'policy' } };
+  const client = new Morphik({
+    apiKey: 'test',
+    baseURL: 'https://example.invalid',
+    fetch: async (url, init) => {
+      expect(String(url)).toBe('https://example.invalid/retrieve/chunks');
+      expect(init?.method).toBe('POST');
+      expect(JSON.parse(String(init?.body))).toEqual(input);
+      return new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+    },
   });
+
+  expect(client).not.toHaveProperty('query');
+  expect(Morphik).not.toHaveProperty('Query');
+  expect(client.ingest.documentQuery).toBeInstanceOf(Function);
+  expect(await client.retrieve.chunks.create(input)).toEqual([]);
 });

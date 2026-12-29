@@ -90,7 +90,6 @@ import {
   Models,
 } from './resources/models';
 import { Ping, PingCheckResponse, PingStatusResponse } from './resources/ping';
-import { Query, QueryGenerateCompletionParams, QueryGenerateCompletionResponse } from './resources/query';
 import { Search, SearchDocumentsParams, SearchDocumentsResponse } from './resources/search';
 import { AppStorageUsageResponse, Usage } from './resources/usage';
 import { Ee } from './resources/ee/ee';
@@ -810,7 +809,6 @@ export class Morphik {
   retrieve: API.Retrieve = new API.Retrieve(this);
   batch: API.Batch = new API.Batch(this);
   search: API.Search = new API.Search(this);
-  query: API.Query = new API.Query(this);
   cloud: API.Cloud = new API.Cloud(this);
   usage: API.Usage = new API.Usage(this);
   documents: API.Documents = new API.Documents(this);
@@ -827,7 +825,6 @@ Morphik.Ee = Ee;
 Morphik.Retrieve = Retrieve;
 Morphik.Batch = Batch;
 Morphik.Search = Search;
-Morphik.Query = Query;
 Morphik.Cloud = Cloud;
 Morphik.Usage = Usage;
 Morphik.Documents = Documents;
@@ -909,12 +906,6 @@ export declare namespace Morphik {
     Search as Search,
     type SearchDocumentsResponse as SearchDocumentsResponse,
     type SearchDocumentsParams as SearchDocumentsParams,
-  };
-
-  export {
-    Query as Query,
-    type QueryGenerateCompletionResponse as QueryGenerateCompletionResponse,
-    type QueryGenerateCompletionParams as QueryGenerateCompletionParams,
   };
 
   export {
