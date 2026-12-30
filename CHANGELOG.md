@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0 (2026-12-29)
+
+### Breaking changes
+
+* Removed the legacy `client.chat` resource. Keep conversation history in your application.
+* Removed `client.ingest.documentQuery()`. Use `client.ingest.ingestFile()`, wait for processing to complete, then call `client.retrieve.chunks.create()` and pass the results to your model.
+
 ## 2.0.0 (2026-12-29)
 
 ### Breaking changes

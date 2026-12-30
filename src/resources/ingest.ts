@@ -26,25 +26,6 @@ export class Ingest extends APIResource {
   }
 
   /**
-   * Execute a one-off analysis for a document using Morphik On-the-Fly, optionally
-   * enforcing structured output and scheduling a follow-up ingestion.
-   *
-   * `ingestion_options` is a JSON string controlling post-analysis ingestion
-   * behaviour via keys such as `ingest`, `metadata`, `use_colpali`, `folder_name`,
-   * and `end_user_id`. Additional keys are ignored. A :class:`DocumentQueryResponse`
-   * describing the inline analysis and any queued ingestion is returned.
-   */
-  documentQuery(
-    body: IngestDocumentQueryParams,
-    options?: RequestOptions,
-  ): APIPromise<IngestDocumentQueryResponse> {
-    return this._client.post(
-      '/ingest/document/query',
-      multipartFormRequestOptions({ body, ...options }, this._client),
-    );
-  }
-
-  /**
    * Ingest a **file** asynchronously.
    *
    * The file is uploaded to object storage, a _Document_ stub is persisted with
@@ -125,85 +106,6 @@ export interface IngestBatchIngestFilesResponse {
 }
 
 /**
- * Response model for document query with optional ingestion follow-up.
- */
-export interface IngestDocumentQueryResponse {
-  /**
-   * Metadata that would be used if ingestion is performed
-   */
-  combined_metadata?: { [key: string]: unknown };
-
-  /**
-   * Structured output coerced to metadata when possible
-   */
-  extracted_metadata?: { [key: string]: unknown } | null;
-
-  /**
-   * Represents a document stored in the database documents collection
-   */
-  ingestion_document?: DocumentsAPI.Document | null;
-
-  /**
-   * True when the document was queued for ingestion after extraction
-   */
-  ingestion_enqueued?: boolean;
-
-  /**
-   * Normalized ingestion options applied to this request
-   */
-  ingestion_options?: IngestDocumentQueryResponse.IngestionOptions;
-
-  /**
-   * Original metadata supplied alongside the request
-   */
-  input_metadata?: { [key: string]: unknown };
-
-  /**
-   * Raw structured output returned from Morphik On-the-Fly (may be list/dict)
-   */
-  structured_output?: unknown;
-
-  /**
-   * Raw text returned from Morphik On-the-Fly when no schema is provided
-   */
-  text_output?: string | null;
-}
-
-export namespace IngestDocumentQueryResponse {
-  /**
-   * Normalized ingestion options applied to this request
-   */
-  export interface IngestionOptions {
-    /**
-     * Optional end-user scope for the operation.
-     */
-    end_user_id?: string | null;
-
-    /**
-     * Optional target folder path for the ingested document. Only a single folder is
-     * supported.
-     */
-    folder_name?: string | null;
-
-    /**
-     * Whether to enqueue ingestion after metadata extraction.
-     */
-    ingest?: boolean;
-
-    /**
-     * Metadata to merge into the ingested document when ingestion is triggered.
-     */
-    metadata?: { [key: string]: unknown };
-
-    /**
-     * Whether to use Morphik's ColPali-style embeddings during ingestion (recommended
-     * for quality).
-     */
-    use_colpali?: boolean;
-  }
-}
-
-/**
  * Response payload for requeueing ingestion jobs.
  */
 export interface IngestRequeueResponse {
@@ -247,16 +149,6 @@ export interface IngestBatchIngestFilesParams {
   metadata_types?: string;
 
   use_colpali?: boolean | null;
-}
-
-export interface IngestDocumentQueryParams {
-  file: Uploadable;
-
-  prompt: string;
-
-  ingestion_options?: string;
-
-  response_schema?: string | null;
 }
 
 export interface IngestIngestFileParams {
@@ -362,10 +254,8 @@ export declare namespace Ingest {
   export {
     type TextRequest as TextRequest,
     type IngestBatchIngestFilesResponse as IngestBatchIngestFilesResponse,
-    type IngestDocumentQueryResponse as IngestDocumentQueryResponse,
     type IngestRequeueResponse as IngestRequeueResponse,
     type IngestBatchIngestFilesParams as IngestBatchIngestFilesParams,
-    type IngestDocumentQueryParams as IngestDocumentQueryParams,
     type IngestIngestFileParams as IngestIngestFileParams,
     type IngestIngestTextParams as IngestIngestTextParams,
     type IngestRequeueParams as IngestRequeueParams,

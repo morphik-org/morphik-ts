@@ -15,6 +15,7 @@ test('retrieval uses the search endpoint and preserves filters', async () => {
 
   expect(client).not.toHaveProperty('query');
   expect(Morphik).not.toHaveProperty('Query');
-  expect(client.ingest.documentQuery).toBeInstanceOf(Function);
+  expect(client.ingest).not.toHaveProperty('documentQuery');
+  expect(client.ingest.ingestFile).toBeInstanceOf(Function);
   expect(await client.retrieve.chunks.create(input)).toEqual([]);
 });
