@@ -34,13 +34,11 @@ Types:
 
 - <code><a href="./src/resources/ingest.ts">TextRequest</a></code>
 - <code><a href="./src/resources/ingest.ts">IngestBatchIngestFilesResponse</a></code>
-- <code><a href="./src/resources/ingest.ts">IngestDocumentQueryResponse</a></code>
 - <code><a href="./src/resources/ingest.ts">IngestRequeueResponse</a></code>
 
 Methods:
 
 - <code title="post /ingest/files">client.ingest.<a href="./src/resources/ingest.ts">batchIngestFiles</a>({ ...params }) -> IngestBatchIngestFilesResponse</code>
-- <code title="post /ingest/document/query">client.ingest.<a href="./src/resources/ingest.ts">documentQuery</a>({ ...params }) -> IngestDocumentQueryResponse</code>
 - <code title="post /ingest/file">client.ingest.<a href="./src/resources/ingest.ts">ingestFile</a>({ ...params }) -> Document</code>
 - <code title="post /ingest/text">client.ingest.<a href="./src/resources/ingest.ts">ingestText</a>({ ...params }) -> Document</code>
 - <code title="post /ingest/requeue">client.ingest.<a href="./src/resources/ingest.ts">requeue</a>({ ...params }) -> IngestRequeueResponse</code>

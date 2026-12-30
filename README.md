@@ -22,7 +22,7 @@ Core has retired `POST /query`. Replace `client.query.generateCompletion()` with
 const matches = await client.retrieve.chunks.create({ query: 'What is the return policy?', k: 4 });
 ```
 
-The result is an array of ranked matches. Pass the matches to your model if you need a generated answer. For whole documents, use `client.retrieve.createDocs()`. Single-file analysis through `client.ingest.documentQuery()` is still available on Python Core.
+The result is an array of ranked matches. Pass the matches to your model if you need a generated answer. For whole documents, use `client.retrieve.createDocs()`.
 
 ## Usage
 
@@ -74,22 +74,20 @@ import Morphik, { toFile } from 'morphik';
 const client = new Morphik();
 
 // If you have access to Node `fs` we recommend using `fs.createReadStream()`:
-await client.ingest.documentQuery({ file: fs.createReadStream('/path/to/file'), prompt: 'prompt' });
+await client.ingest.ingestFile({ file: fs.createReadStream('/path/to/file') });
 
 // Or if you have the web `File` API you can pass a `File` instance:
-await client.ingest.documentQuery({ file: new File(['my bytes'], 'file'), prompt: 'prompt' });
+await client.ingest.ingestFile({ file: new File(['my bytes'], 'file') });
 
 // You can also pass a `fetch` `Response`:
-await client.ingest.documentQuery({ file: await fetch('https://somesite/file'), prompt: 'prompt' });
+await client.ingest.ingestFile({ file: await fetch('https://somesite/file') });
 
 // Finally, if none of the above are convenient, you can use our `toFile` helper:
-await client.ingest.documentQuery({
+await client.ingest.ingestFile({
   file: await toFile(Buffer.from('my bytes'), 'file'),
-  prompt: 'prompt',
 });
-await client.ingest.documentQuery({
+await client.ingest.ingestFile({
   file: await toFile(new Uint8Array([0, 1, 2]), 'file'),
-  prompt: 'prompt',
 });
 ```
 
